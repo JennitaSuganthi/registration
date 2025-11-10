@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Club Registration</title>
+  <style>
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 800% 800%;
+      animation: gradientMove 12s ease infinite;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      width: 380px;
+      backdrop-filter: blur(5px);
+      text-align: center;
+      position: relative;
+    }
+
+    h2 {
+      color: #4b0082;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 12px;
+      text-align: left;
+      color: #333;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #6a0dad;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #8a2be2;
+      transform: scale(1.03);
+    }
+
+    .book-emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      font-size: 20px;
+      font-weight: bold;
+      color: #4b0082;
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="book-emoji">📖</div>
+    <h2>Join Our Book Club!</h2>
+
+    <form id="bookClubForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" min="10" required />
+
+      <label for="genre">Favorite Genre:</label>
+      <select id="genre" name="genre" required>
+        <option value="">-- Select Genre --</option>
+        <option value="fiction">Fiction</option>
+        <option value="non-fiction">Non-fiction</option>
+        <option value="mystery">Mystery</option>
+        <option value="fantasy">Fantasy</option>
+        <option value="romance">Romance</option>
+        <option value="sci-fi">Science Fiction</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="reason">Why do you want to join?</label>
+      <textarea id="reason" name="reason" rows="3" required></textarea>
+
+      <button type="submit">Register 📚</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      🎉 Registration Complete! Welcome to the Book Club! 📚
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('bookClubForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // stop actual form submission
+      form.style.display = 'none'; // hide the form
+      successMessage.style.display = 'block'; // show success message
+    });
+  </script>
+</body>
+</html>
